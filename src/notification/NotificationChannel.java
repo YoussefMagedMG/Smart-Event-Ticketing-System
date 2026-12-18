@@ -1,4 +1,7 @@
 package notification;
+
+import model.Customer;
+
 public interface NotificationChannel {
-    void send(String recipient, String message);
+    void send(Customer recipient, String message);
 }

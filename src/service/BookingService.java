@@ -2,7 +2,6 @@ package service;
 import discount.DiscountStrategy;
 import exception.PaymentFailedException;
 import model.Booking;
-import model.BookingItem;
 import model.Customer;
 import model.Event;
 import notification.NotificationChannel;
@@ -50,7 +49,7 @@ public class BookingService {
             throw new PaymentFailedException("Payment declined for booking " + bookingId);
         }
         booking.markPaid(total);
-        channel.send(booking.getCustomer().getEmail(), "Booking " + bookingId + " paid. Total: " + total);
+        channel.send(booking.getCustomer(), "Booking " + bookingId + " paid. Total: " + total);
         return total;
     }
 
@@ -62,6 +61,6 @@ public class BookingService {
         double refundAmount = refundPolicy.calculateRefund(booking.getAmountPaid());
         payment.refund(refundAmount);
         booking.markCancelled();
-        channel.send(booking.getCustomer().getEmail(), "Booking " + bookingId + " cancelled. Refund: " + refundAmount);
+        channel.send(booking.getCustomer(), "Booking " + bookingId + " cancelled. Refund: " + refundAmount);
     }
 }
